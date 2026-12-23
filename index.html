@@ -1,237 +1,324 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>20EC214 - CMOS VLSI Design</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
-
-<style>
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Poppins',sans-serif;
-}
-
-body{
-background:#020617;
-color:#fff;
-}
-
-/* HEADER */
-header{
-display:flex;
-justify-content:space-between;
-align-items:center;
-padding:15px 8%;
-background:#111827;
-position:fixed;
-width:100%;
-z-index:1000;
-}
-
-.logo img{height:40px;}
-
-nav a{
-color:#fff;
-margin-left:20px;
-text-decoration:none;
-transition:0.3s;
-}
-nav a:hover{color:#38bdf8;}
-
-/* HERO */
-.hero{
-text-align:center;
-padding:140px 20px 60px;
-background:linear-gradient(to right,#0ea5e9,#020617);
-}
-
-/* SECTION */
-section{
-padding:60px 20px;
-max-width:1100px;
-margin:auto;
-}
-
-/* GRID */
-.card-container{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-gap:25px;
-}
-
-/* CARD */
-.card{
-background:#0f172a;
-padding:25px;
-border-radius:15px;
-box-shadow:0 0 10px #000;
-}
-
-/* BUTTON */
-.btn{
-display:block;
-width:100%;
-text-align:center;
-margin-top:12px;
-padding:12px;
-background:#38bdf8;
-color:#000;
-border-radius:8px;
-text-decoration:none;
-font-weight:500;
-}
-
-.btn:hover{
-background:#0ea5e9;
-}
-
-/* DISABLED */
-.disabled{
-background:#475569;
-pointer-events:none;
-}
-
-/* FOOTER */
-footer{
-text-align:center;
-padding:20px;
-background:#111827;
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>20EC214 &amp; 20EC277 Digital CMOS VLSI | SREC</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="navigation.css" />
 </head>
-
 <body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>20EC214 – Digital CMOS VLSI Circuits &amp; 20EC277 Laboratory</h1>
+        <p><strong>Sri Ramakrishna Engineering College, Coimbatore</strong> &nbsp;|&nbsp; Department of Electronics and Communication Engineering</p>
+        <p><strong>Faculty:</strong> Mr. R. Chandru, Assistant Professor (Selection Grade) &nbsp;|&nbsp; <strong>Academic Year:</strong> 2026–2027</p>
+      </div>
+      <div class="badge-row">
+        <span class="badge">III ECE C</span>
+        <span class="badge">45 Hours</span>
+        <span class="badge">CO1–CO5</span>
+      </div>
+    </div>
+  </header>
 
-<header>
-<div class="logo">
-<img src="logo.png">
-</div>
+  <nav id="portal-nav-host"></nav>
 
-<nav>
-<a href="#home">Home</a>
-<a href="#modules">Modules</a>
-<a href="#materials">Materials</a>
-<a href="#contact">Contact</a>
-</nav>
-</header>
+  <main>
+    <!-- TAB 1: DASHBOARD -->
+    <div id="dashboard" class="tab-panel active">
+      <div class="card">
+        <h2>Five-Unit Learning Roadmap (20EC214)</h2>
+        <div class="grid-3">
+          <div class="stat-box"><strong>Unit I (10 Hrs) • CO1</strong>MOS Transistor &amp; Processing Technology</div>
+          <div class="stat-box"><strong>Unit II (11 Hrs) • CO2</strong>CMOS Logic Structures (Combinational &amp; Sequential)</div>
+          <div class="stat-box"><strong>Unit III (8 Hrs) • CO3</strong>Design of Arithmetic Building Blocks</div>
+          <div class="stat-box"><strong>Unit IV (8 Hrs) • CO4</strong>Timing Issues (Skew, Jitter, PLL, Synchronizers)</div>
+          <div class="stat-box"><strong>Unit V (8 Hrs) • CO5</strong>Memory Array Subsystem (SRAM, DRAM, ROM, Flash)</div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Textbooks &amp; Official NPTEL References</h2>
+        <ul>
+          <li>Neil H.E. Weste &amp; David Harris, <em>CMOS VLSI Design: A Circuits and Systems Perspective</em>, 4th Ed., Pearson.</li>
+          <li>Jan M. Rabaey, Anantha Chandrakasan &amp; B. Nikolic, <em>Digital Integrated Circuits</em>, 2nd Ed., Pearson.</li>
+          <li>NPTEL: <a href="https://nptel.ac.in/courses/108/107/108107129/" target="_blank">nptel.ac.in/courses/108/107/108107129/</a></li>
+          <li>NPTEL: <a href="https://nptel.ac.in/courses/117/106/117106093/" target="_blank">nptel.ac.in/courses/117/106/117106093/</a></li>
+        </ul>
+      </div>
+    </div>
 
-<section class="hero" id="home">
-<h1>CMOS VLSI DESIGN</h1>
-<p>20EC214 | R Chandru</p>
-</section>
+    <!-- TAB 2: MOSFET DEVICE PHYSICS -->
+    <div id="physics" class="tab-panel">
+      <div class="card">
+        <h2>MOSFET Device Physics Explorer (NMOS Cross-Section)</h2>
+        <div class="grid-2">
+          <div>
+            <label>Gate Voltage V_GS: <span id="phys-vgs-val">2.00 V</span></label>
+            <input id="phys-vgs" type="range" min="-1" max="5" step="0.1" value="2.0" oninput="updatePhysics()" />
+            <label>Drain Voltage V_DS: <span id="phys-vds-val">1.00 V</span></label>
+            <input id="phys-vds" type="range" min="0" max="5" step="0.1" value="1.0" oninput="updatePhysics()" />
+            <label>Threshold Voltage V_TH: <span id="phys-vth-val">0.70 V</span></label>
+            <input id="phys-vth" type="range" min="0.3" max="1.5" step="0.05" value="0.7" oninput="updatePhysics()" />
+            <div class="stat-box" style="margin-top:14px;">
+              <strong id="phys-mode">Inversion — Linear (Triode) Region</strong>
+              <div id="phys-metrics" style="font-size:0.86rem; margin:6px 0; color:#071b49;">
+                V_OV = 1.30 V | V_DS,sat = 1.30 V | Channel: Tapered | Inversion: Established
+              </div>
+              <span id="phys-desc">V_GS &gt; V_TH and V_DS &lt; V_GS - V_TH: Continuous inversion channel connects Source to Drain.</span>
+            </div>
+            <div style="margin-top:10px; display:flex; gap:14px; flex-wrap:wrap; font-size:0.85rem;">
+              <label style="display:inline-flex; align-items:center; gap:6px; margin:0;"><input type="checkbox" id="chk-eflow" checked onchange="updatePhysics()" /> Electron Flow (Src &rarr; Drn)</label>
+              <label style="display:inline-flex; align-items:center; gap:6px; margin:0;"><input type="checkbox" id="chk-iflow" checked onchange="updatePhysics()" /> Conventional Current (Drn &rarr; Src)</label>
+            </div>
+          </div>
+          <div>
+            <svg viewBox="0 0 420 250" width="100%" style="border:1px solid #e2e8f0; border-radius:12px; background:#ffffff;">
+              <defs>
+                <linearGradient id="gateGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f59e0b" />
+                  <stop offset="50%" stop-color="#d97706" />
+                  <stop offset="100%" stop-color="#92400e" />
+                </linearGradient>
+                <linearGradient id="metalGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f1f5f9" />
+                  <stop offset="100%" stop-color="#94a3b8" />
+                </linearGradient>
+                <linearGradient id="subGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#e2e8f0" />
+                  <stop offset="100%" stop-color="#cbd5e1" />
+                </linearGradient>
+              </defs>
+              <!-- Top Voltage Callout Pills -->
+              <rect x="25" y="10" width="95" height="24" rx="12" fill="#1d4ed8" />
+              <text x="72" y="26" text-anchor="middle" font-size="11" fill="#fff" font-weight="bold">SOURCE = 0 V</text>
+              <rect x="155" y="10" width="110" height="24" rx="12" fill="#d97706" />
+              <text id="svg-vgs-pill" x="210" y="26" text-anchor="middle" font-size="11" fill="#fff" font-weight="bold">V_GS = 2.00 V</text>
+              <rect x="295" y="10" width="100" height="24" rx="12" fill="#1d4ed8" />
+              <text id="svg-vds-pill" x="345" y="26" text-anchor="middle" font-size="11" fill="#fff" font-weight="bold">DRAIN = 1.00 V</text>
+              <!-- P-Type Substrate -->
+              <rect x="25" y="95" width="370" height="125" rx="10" fill="url(#subGrad)" stroke="#94a3b8" stroke-width="1.5" />
+              <rect id="depletion-region" x="110" y="95" width="200" height="20" fill="#f1f5f9" opacity="0.85" />
+              <text x="210" y="198" text-anchor="middle" font-size="13" fill="#071b49" font-weight="bold">P-Type Substrate</text>
+              <!-- N+ Source & Drain Wells -->
+              <rect x="35" y="95" width="80" height="48" rx="8" fill="#1d4ed8" />
+              <text x="75" y="124" text-anchor="middle" font-size="13" fill="#fff" font-weight="bold">N+</text>
+              <rect x="305" y="95" width="80" height="48" rx="8" fill="#1d4ed8" />
+              <text x="345" y="124" text-anchor="middle" font-size="13" fill="#fff" font-weight="bold">N+</text>
+              <!-- Metallic Contacts -->
+              <rect x="45" y="72" width="60" height="23" rx="4" fill="url(#metalGrad)" stroke="#64748b" />
+              <rect x="315" y="72" width="60" height="23" rx="4" fill="url(#metalGrad)" stroke="#64748b" />
+              <!-- SiO2 Gate Dielectric -->
+              <rect x="120" y="83" width="180" height="12" fill="#06b6d4" opacity="0.75" />
+              <!-- Copper/Gold Gate Electrode -->
+              <rect x="125" y="53" width="170" height="30" rx="5" fill="url(#gateGrad)" stroke="#92400e" />
+              <!-- Dynamic Inversion Channel -->
+              <polygon id="nmos-channel-poly" points="115,95 305,95 305,107 115,111" fill="#06b6d4" opacity="0.9" />
+              <text id="svg-eflow" x="210" y="110" text-anchor="middle" font-size="12" fill="#071b49" font-weight="bold">&ominus; &rarr; &ominus; &rarr; &ominus; &rarr; &ominus;</text>
+              <text id="svg-iflow" x="210" y="148" text-anchor="middle" font-size="11" fill="#1d4ed8" font-weight="bold">&larr; &larr; Conventional Current I_D &larr; &larr;</text>
+            </svg>
+            <p style="font-size:0.82rem; color:#475569; margin-top:8px;"><strong>Model Note:</strong> Educational gradual-channel visualization ($Q_{inv}(x) \propto C_{ox}[V_{GS}-V_{TH}-V(x)]$), not a full 2D TCAD solver.</p>
+          </div>
+        </div>
+      </div>
+    </div>
 
-<!-- MODULES -->
-<section id="modules">
-<h2>Course Modules</h2>
+    <!-- TAB 3: MOSFET EQUATION LAB -->
+    <div id="mosfet-eq" class="tab-panel">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-bottom:2px solid #f1f5f9; padding-bottom:12px; margin-bottom:16px;">
+          <div>
+            <h2 style="margin:0; border:none; padding:0;">MOSFET CHARACTERIZATION LAB</h2>
+            <small style="color:#475569;">20EC214 – Digital CMOS VLSI &bull; Model: Long-Channel Square-Law</small>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <span class="pill pill-emerald">Live Simulation</span>
+            <button class="primary" style="margin:0; padding:6px 12px; font-size:0.82rem;" onclick="resetEqParams()">Reset</button>
+            <button class="primary" style="margin:0; padding:6px 12px; font-size:0.82rem;" onclick="exportGraphPNG()">Export PNG</button>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label>Process Transconductance k_n (mA/V&sup2;)</label><input id="eq-kn" type="number" step="0.05" min="0.05" max="2" value="0.2" oninput="drawMosfetIV()" />
+            <label>Threshold Voltage V_TH (V)</label><input id="eq-vth" type="number" step="0.1" min="0.2" max="2.0" value="0.7" oninput="drawMosfetIV()" />
+            <label>Channel-Length Modulation &lambda; (V&sup1;)</label><input id="eq-lam" type="number" step="0.01" min="0" max="0.2" value="0.05" oninput="drawMosfetIV()" />
+            <label>Operating Point V_GS (V)</label><input id="eq-vgs" type="number" step="0.1" min="0" max="5" value="2.5" oninput="drawMosfetIV()" />
+            <label>Operating Point V_DS (V)</label><input id="eq-vds" type="number" step="0.1" min="0" max="5" value="2.0" oninput="drawMosfetIV()" />
+            <div id="eq-result" class="stat-box" style="margin-top:12px;">Region: Saturation</div>
+          </div>
+          <div>
+            <p style="margin:0 0 6px; font-weight:600; font-size:0.88rem;">Graph A: I_D vs V_DS (Output Characteristics)</p>
+            <canvas id="ivCanvas" width="520" height="240"></canvas>
+            <p style="margin:10px 0 6px; font-weight:600; font-size:0.88rem;">Graph B: I_D vs V_GS (Transfer Characteristics)</p>
+            <canvas id="idvgsCanvas" width="520" height="240"></canvas>
+            <p style="margin:10px 0 6px; font-weight:600; font-size:0.88rem;">Graph C: Channel-Length Modulation (&lambda; = 0, 0.02, 0.05, 0.10)</p>
+            <canvas id="clmCanvas" width="520" height="210"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
 
-<div class="card-container">
+    <!-- TAB 4: CMOS DC ANALYSIS STUDIO -->
+    <div id="cmos-dc" class="tab-panel">
+      <div class="card">
+        <h2>CMOS DC Analysis Studio (Piecewise Square-Law Numerical Solver)</h2>
+        <div class="grid-2">
+          <div>
+            <label>Input Voltage V_in: <span id="dc-vin-val">1.65 V</span></label>
+            <input id="dc-vin" type="range" min="0" max="3.3" step="0.05" value="1.65" oninput="drawCmosVTC()" />
+            <div id="dc-metrics" class="stat-box" style="margin-top:14px;">Adjust V_in to inspect VTC &amp; Noise Margins.</div>
+            <svg viewBox="0 0 320 180" width="100%" style="margin-top:12px; border:1px solid #e2e8f0; border-radius:10px; background:#ffffff;">
+              <rect x="120" y="10" width="80" height="20" rx="10" fill="#1d4ed8" />
+              <text x="160" y="24" text-anchor="middle" font-size="11" fill="#fff" font-weight="bold">V_DD = 3.3 V</text>
+              <rect id="dc-pmos-box" x="115" y="42" width="90" height="36" rx="6" fill="#06b6d4" opacity="0.85" />
+              <text x="160" y="64" text-anchor="middle" font-size="11" fill="#fff" font-weight="bold">PMOS (Pull-Up)</text>
+              <line x1="160" y1="78" x2="160" y2="104" stroke="#071b49" stroke-width="2.5" />
+              <rect x="200" y="80" width="95" height="22" rx="11" fill="#059669" />
+              <text id="dc-vout-pill" x="247" y="95" text-anchor="middle" font-size="11" fill="#fff" font-weight="bold">V_out = 1.65 V</text>
+              <rect id="dc-nmos-box" x="115" y="104" width="90" height="36" rx="6" fill="#d97706" opacity="0.85" />
+              <text x="160" y="126" text-anchor="middle" font-size="11" fill="#fff" font-weight="bold">NMOS (Pull-Down)</text>
+              <rect x="120" y="150" width="80" height="20" rx="10" fill="#071b49" />
+              <text x="160" y="164" text-anchor="middle" font-size="11" fill="#fff" font-weight="bold">GND = 0 V</text>
+            </svg>
+          </div>
+          <div><canvas id="vtcCanvas" width="520" height="320"></canvas></div>
+        </div>
+      </div>
+    </div>
 
-<!-- MODULE 1 -->
-<div class="card">
-<h3>Module I</h3>
-<p>MOS Transistor</p>
+    <!-- TAB 5: DYNAMIC & LOGIC -->
+    <div id="dyn-logic" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Dynamic Power Calculator</h2>
+          <label>Activity Factor (&alpha;)</label><input id="dyn-a" type="number" step="0.1" value="0.5" oninput="calcDynamic()" />
+          <label>Load Capacitance C_L (pF)</label><input id="dyn-cl" type="number" step="0.5" value="10" oninput="calcDynamic()" />
+          <label>Supply Voltage V_DD (V)</label><input id="dyn-vdd" type="number" step="0.1" value="1.8" oninput="calcDynamic()" />
+          <label>Clock Frequency f_clk (MHz)</label><input id="dyn-f" type="number" step="10" value="100" oninput="calcDynamic()" />
+          <div id="dyn-out" class="stat-box" style="margin-top:12px;">P_dynamic = 1.620 mW</div>
+        </div>
+        <div class="card">
+          <h2>CMOS Logic Structure Explorer</h2>
+          <label>Select Gate</label>
+          <select id="logic-gate" onchange="updateLogic()">
+            <option value="INV">CMOS Inverter</option>
+            <option value="NAND">2-Input NAND</option>
+            <option value="NOR">2-Input NOR</option>
+            <option value="XOR">2-Input XOR</option>
+          </select>
+          <label>Input A</label><select id="logic-a" onchange="updateLogic()"><option value="0">0 (GND)</option><option value="1">1 (VDD)</option></select>
+          <label>Input B</label><select id="logic-b" onchange="updateLogic()"><option value="0">0 (GND)</option><option value="1">1 (VDD)</option></select>
+          <div id="logic-out" class="stat-box" style="margin-top:12px;">Output Y = 1 | Pull-Up (PMOS): ON | Pull-Down (NMOS): OFF</div>
+        </div>
+      </div>
+    </div>
 
-<a href="https://www.slideshare.net/slideshow/comprehensive-course-on-digital-cmos-vlsi-circuits-and-mos-transistor-technology/286997451" target="_blank" class="btn">
-View Slides
-</a>
+    <!-- TAB 6: TIMING & MEMORY -->
+    <div id="timing-mem" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Timing Analysis Studio (Setup, Hold &amp; Skew)</h2>
+          <label>Clock Period T_clk (ns)</label><input id="tm-clk" type="number" step="0.5" value="10" oninput="updateTiming()" />
+          <label>Combinational Delay t_pd (ns)</label><input id="tm-pd" type="number" step="0.5" value="4" oninput="updateTiming()" />
+          <label>Setup Time t_su (ns)</label><input id="tm-su" type="number" step="0.1" value="1.5" oninput="updateTiming()" />
+          <label>Hold Time t_h (ns)</label><input id="tm-h" type="number" step="0.1" value="1.0" oninput="updateTiming()" />
+          <label>Clock Skew t_skew (ns)</label><input id="tm-skew" type="number" step="0.1" value="0.5" oninput="updateTiming()" />
+          <div id="tm-out" class="stat-box" style="margin-top:12px;">Setup Slack: 5.00 ns (PASS) &nbsp;|&nbsp; Hold Slack: 2.50 ns (PASS)</div>
+        </div>
+        <div class="card">
+          <h2>6T SRAM Memory Cell Explorer</h2>
+          <p>Interact with Wordline (WL) and Bitlines (BL, BL') to observe Read/Write states:</p>
+          <button class="primary" onclick="sramOp('write1')">Write 1 (BL=1, BL'=0)</button>
+          <button class="primary" onclick="sramOp('write0')">Write 0 (BL=0, BL'=1)</button>
+          <button class="primary" onclick="sramOp('read')">Read Cell (WL=1)</button>
+          <div id="sram-out" class="stat-box" style="margin-top:12px;">Stored State: Q = 1, Q' = 0</div>
+        </div>
+      </div>
+    </div>
 
-<a href="https://youtu.be/je1jmSqln78" target="_blank" class="btn">
-Lecture 2: VLSI Design Flow
-</a>
+    <!-- TAB 7: 20EC277 VIRTUAL LAB -->
+    <div id="vlab" class="tab-panel">
+      <div class="card">
+        <h2>20EC277 – Digital CMOS VLSI Circuits Laboratory</h2>
+        <p><strong>Approved Tools:</strong> Xilinx Vivado Design Suite &bull; ZYBO Z7 Development Board &bull; Cadence EDA Tool</p>
+        <table>
+          <tr><th>Exp #</th><th>Experiment Title</th><th>Primary Tool</th></tr>
+          <tr><td>1</td><td>Simulation &amp; Implementation of CMOS circuits from logic expressions</td><td>Vivado / EDA Playground</td></tr>
+          <tr><td>2</td><td>Design &amp; Hardware Implementation of Combinational Logic (transistor-level)</td><td>Vivado / ZYBO Z7</td></tr>
+          <tr><td>3</td><td>Simulation &amp; Hardware Implementation of Combinational circuits by instantiation</td><td>Vivado / ZYBO Z7</td></tr>
+          <tr><td>4</td><td>Design &amp; Hardware Implementation of Sequential Logic Circuits</td><td>Vivado / ZYBO Z7</td></tr>
+          <tr><td>5</td><td>Simulation &amp; Implementation of RAM (Synchronous/Asynchronous Read/Write)</td><td>Vivado</td></tr>
+          <tr><td>6</td><td>CMOS circuit design using EDA tool</td><td>Cadence</td></tr>
+          <tr><td>7</td><td>Layout design of CMOS Inverter</td><td>Cadence Virtuoso</td></tr>
+          <tr><td>8</td><td>Static Timing Analysis (STA) of simple sequential logic circuits</td><td>Vivado / Cadence</td></tr>
+        </table>
+      </div>
+    </div>
 
-<a href="https://youtu.be/YEyfn7htkd0" target="_blank" class="btn">
-Lecture 1: Gajski Y-Chart
-</a>
+    <!-- TAB: STUDY MATERIALS -->
+    <div id="materials" class="tab-panel">
+      <div class="card">
+        <h2>20EC214 Study Materials Repository</h2>
+        <p><strong>Unit I – MOS Transistor &amp; Processing Technology (CO1)</strong> is complete and verified against Weste &amp; Harris (4th Ed.) and Rabaey (2nd Ed.).</p>
+        <div class="grid-2">
+          <div class="stat-box">
+            <strong>Unit I Lecture Notes &amp; Derivations</strong>
+            Covers all 16 topics, step-by-step $I_D$ derivation, solved numericals, and Part A/B/C exam questions.<br/>
+            <a href="materials/Unit1_MOS_Transistor_Notes.md" target="_blank">Open Unit I Notes</a> &bull;
+            <a href="materials/Syllabus_Coverage_Tracker.md" target="_blank">Coverage Tracker</a>
+          </div>
+          <div class="stat-box">
+            <strong>Interactive Simulation Links</strong>
+            Launch the live simulators directly:<br/>
+            <button class="primary" onclick="openTab('physics', document.querySelector('[data-tab=physics]'))">Open MOSFET Physics</button>
+            <button class="primary" onclick="openTab('mosfet-eq', document.querySelector('[data-tab=mosfet-eq]'))">Open Equation Lab</button>
+          </div>
+        </div>
+      </div>
+    </div>
 
-</div>
+    <!-- TAB 7: QUIZ & AI ASSISTANT -->
+    <div id="assess" class="tab-panel">
+      <div class="grid-2">
+        <div class="card" id="quiz-form">
+          <h2>20EC214 Examination &amp; Practice Portal (100-Question Bank)</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+            <select id="quiz-mode" style="width:auto;">
+              <option value="practice">Practice Mode (10 Qs / Unit)</option>
+              <option value="unit">Unit Test Mode (20 Qs)</option>
+              <option value="full">Full Course Exam (50 Qs)</option>
+            </select>
+            <select id="quiz-unit" style="width:auto;">
+              <option value="1">Unit I: MOS Transistor</option>
+              <option value="2">Unit II: CMOS Logic</option>
+              <option value="3">Unit III: Arithmetic</option>
+              <option value="4">Unit IV: Timing</option>
+              <option value="5">Unit V: Memory</option>
+            </select>
+            <button class="primary" style="margin:0;" onclick="startQuiz()">Start / Reset</button>
+          </div>
+          <div id="quiz-status" style="font-size:0.86rem; color:#475569; margin-bottom:10px;">Select mode and unit, then click Start.</div>
+          <div id="quiz-container"></div>
+          <button id="quiz-submit-btn" class="primary" style="display:none;" onclick="submitQuiz()">Submit Assessment</button>
+          <div id="quiz-res" class="stat-box" style="margin-top:12px;">Ready.</div>
+        </div>
+        <div class="card">
+          <h2>AI VLSI Study Assistant (20EC214 Syllabus)</h2>
+          <label>Ask a question (e.g., "Explain dynamic power", "What is clock skew?", "6T SRAM vs DRAM")</label>
+          <input id="ai-q" type="text" placeholder="Type your 20EC214 question..." />
+          <button class="primary" onclick="askAssistant()">Ask Assistant</button>
+          <div id="ai-a" class="stat-box" style="margin-top:12px;">Grounded in 20EC214 syllabus. Ask any question above.</div>
+        </div>
+      </div>
+    </div>
+  </main>
 
-<!-- MODULE 2 -->
-<div class="card">
-<h3>Module II</h3>
-<p>CMOS Logic</p>
-
-<a href="https://www.slideshare.net/slideshow/20ec214-cmos-vlsi-design-module-ii-cmos-logic-structures/286997491" target="_blank" class="btn">
-View Slides
-</a>
-
-<div class="btn disabled">Lectures (Coming Soon)</div>
-</div>
-
-<!-- MODULE 3 -->
-<div class="card">
-<h3>Module III</h3>
-<p>Arithmetic Blocks</p>
-
-<a href="https://www.scribd.com/presentation/1026146950/20EC214-CMOS-VLSI-Design-Module-III-Arithmetic-Building-Blocks" target="_blank" class="btn">
-View Slides
-</a>
-
-<div class="btn disabled">Lectures (Coming Soon)</div>
-</div>
-
-<!-- MODULE 4 -->
-<div class="card">
-<h3>Module IV</h3>
-<p>Timing Issues</p>
-
-<a href="https://www.scribd.com/presentation/1026146951/20EC214-CMOS-VLSI-Design-Module-IV-Timing-Issues" target="_blank" class="btn">
-View Slides
-</a>
-
-<div class="btn disabled">Lectures (Coming Soon)</div>
-</div>
-
-<!-- MODULE 5 -->
-<div class="card">
-<h3>Module V</h3>
-<p>Memory</p>
-
-<a href="https://www.scribd.com/presentation/1026146956/20EC214-CMOS-VLSI-Design-Module-V-Memory-Array-Subsystem" target="_blank" class="btn">
-View Slides
-</a>
-
-<div class="btn disabled">Lectures (Coming Soon)</div>
-</div>
-
-</div>
-</section>
-
-<!-- MATERIALS -->
-<section id="materials">
-<h2>Text Books</h2>
-
-<div class="card-container">
-
-<div class="card">
-<h3>Weste & Harris</h3>
-<a href="textbook1.pdf" target="_blank" class="btn">View PDF</a>
-</div>
-
-<div class="card">
-<h3>Jan M. Rabaey</h3>
-<a href="textbook2.pdf" target="_blank" class="btn">View PDF</a>
-</div>
-
-</div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-<h2>Contact</h2>
-<p>R Chandru</p>
-<p>Assistant Professor</p>
-<p>Department of ECE</p>
-<p>Sri Ramakrishna Engineering College</p>
-<p>Email: chandru.r@srec.ac.in</p>
-</section>
-
-<footer>
-© 2026 CMOS VLSI DESIGN
-</footer>
-
+  <footer>
+    &copy; 2026–2027 Mr. R. Chandru | Department of ECE, Sri Ramakrishna Engineering College, Coimbatore
+  </footer>
+  <script src="questionBank.js"></script>
+  <script src="app.js"></script>
+  <script src="navigation.js"></script>
 </body>
 </html>

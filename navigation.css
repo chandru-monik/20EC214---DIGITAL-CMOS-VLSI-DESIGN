@@ -1,0 +1,45 @@
+.portal-nav {
+  background: #ffffff;
+  border-top: 3px solid #071b49;
+  border-bottom: 1px solid #e2e8f0;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  width: 100%;
+  box-shadow: 0 2px 6px rgba(7, 27, 73, 0.04);
+}
+.portal-nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: thin;
+}
+.portal-nav-inner button {
+  background: transparent;
+  border: 1px solid transparent;
+  color: #475569;
+  font-weight: 600;
+  font-size: 0.88rem;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+  flex-shrink: 0;
+}
+.portal-nav-inner button:hover {
+  background: #f1f5f9;
+  color: #071b49;
+}
+.portal-nav-inner button:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+.portal-nav-inner button.active {
+  background: #071b49;
+  color: #ffffff;
+}
